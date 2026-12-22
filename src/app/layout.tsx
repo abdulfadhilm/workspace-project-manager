@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TeamForge — Project collaboration",
-  description: "Plan projects, manage tasks and collaborate with your team.",
+  title: "Workspace Project Manager",
+  description: "Manage workspaces, projects and tasks in one place.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

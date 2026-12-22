@@ -23,7 +23,7 @@ if (!baseURL) {
 }
 
 export const auth = betterAuth({
-  appName: "TeamForge",
+  appName: "Workspace Project Manager",
   baseURL,
   secret,
 

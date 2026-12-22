@@ -1,6 +1,6 @@
-# TeamForge
+# Workspace Project Manager
 
-TeamForge is a multi-tenant project management application for organising work across workspaces and projects.
+Workspace Project Manager is a multi-user application for organising workspaces, projects and tasks.
 
 ## Features
 

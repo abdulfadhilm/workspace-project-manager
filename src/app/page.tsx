@@ -89,7 +89,7 @@ export default function Home() {
           if (result.workspaces.length > 0) setWorkspaceId(result.workspaces[0].id);
         }
       } catch {
-        if (active) setError("Unable to connect to TeamForge. Please refresh the page.");
+        if (active) setError("Unable to connect to Workspace Project Manager. Please refresh the page.");
       } finally {
         if (active) setLoading(false);
       }
@@ -151,7 +151,7 @@ export default function Home() {
       setUser(data.user);
       setPassword("");
       await loadWorkspaces();
-      setNotice("Welcome to TeamForge.");
+      setNotice("Welcome to Workspace Project Manager.");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Sign-in failed.");
     } finally {
@@ -279,15 +279,15 @@ export default function Home() {
   ).length;
 
   if (loading) {
-    return <main className="loading-screen">Loading TeamForge...</main>;
+    return <main className="loading-screen">Loading Workspace Project Manager...</main>;
   }
 
   if (!user) {
     return (
       <main className="auth-screen">
         <section className="auth-card">
-          <div className="brand-mark">T</div>
-          <p className="eyebrow">TEAMFORGE WORKSPACE</p>
+          <div className="brand-mark">W</div>
+          <p className="eyebrow">WORKSPACE PROJECT MANAGER</p>
           <h1>Work better, together.</h1>
           <p className="muted">Sign in to manage your projects and team.</p>
 
@@ -314,8 +314,8 @@ export default function Home() {
     <main className="app-shell">
       <aside className="sidebar">
         <Link className="brand" href="/">
-          <span className="brand-mark small">T</span>
-          <span>teamforge</span>
+          <span className="brand-mark small">W</span>
+          <span>Workspace Project Manager</span>
         </Link>
 
         <div className="sidebar-section">
