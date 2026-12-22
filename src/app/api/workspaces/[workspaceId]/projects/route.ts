@@ -5,17 +5,16 @@ import {
   InvalidRequestError,
   WorkspaceAccessDeniedError,
 } from "@/lib/errors";
-import {
-  createProject,
-  getWorkspaceProjects,
-} from "@/lib/dal/projects";
+import { createProject, getWorkspaceProjects } from "@/lib/dal/projects";
 
-const projectRequestSchema = z.object({
-  name: z.string(),
-  description: z.string().optional(),
-  status: z.enum(["active", "completed", "archived"]).optional(),
-  deadline: z.string().optional(),
-});
+const projectRequestSchema = z
+  .object({
+    name: z.string(),
+    description: z.string().optional(),
+    status: z.enum(["active", "completed", "archived"]).optional(),
+    deadline: z.string().optional(),
+  })
+  .strict();
 
 function handleApiError(error: unknown) {
   if (error instanceof AuthenticationRequiredError) {
@@ -33,10 +32,7 @@ function handleApiError(error: unknown) {
   }
 
   if (error instanceof InvalidRequestError) {
-    return Response.json(
-      { error: error.message },
-      { status: 400 },
-    );
+    return Response.json({ error: error.message }, { status: 400 });
   }
 
   return Response.json(
