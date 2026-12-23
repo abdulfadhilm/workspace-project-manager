@@ -119,3 +119,7 @@ The current interface supports task titles and priorities. The task API also sup
 ## Scope
 
 The current application focuses on workspace, project and task management. Advanced collaboration and administrative features are outside the current scope.
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
