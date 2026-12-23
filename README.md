@@ -1,19 +1,20 @@
 # Workspace Project Manager
 
-Workspace Project Manager is a multi-user application for organising workspaces, projects and tasks.
+Workspace Project Manager is a web application for organising work across workspaces, projects, and tasks. It includes user authentication, role-based workspace access, and a Kanban board for tracking task progress.
 
 ## Features
 
 - Email and password authentication
 - Workspace creation and membership
-- Project creation within workspaces
-- Task creation with priority and status
-- Kanban board with five workflow stages
-- Server-side workspace access checks
-- PostgreSQL persistence
-- Responsive dashboard
+- Workspace membership with owner, admin, member, and viewer roles
+- Project creation and organisation
+- Task management with status and priority
+- Five-stage Kanban board
+- Task assignment and due-date support through the API
+- Dashboard with task progress and overdue counts
+- Server-side access checks
 
-## Technology
+## Tech Stack
 
 - Next.js 16
 - React 19
@@ -28,9 +29,9 @@ Workspace Project Manager is a multi-user application for organising workspaces,
 
 - Node.js
 - npm
-- PostgreSQL 17 or compatible version
+- PostgreSQL
 
-## Getting started
+## Getting Started
 
 ### 1. Install dependencies
 
@@ -38,88 +39,75 @@ Workspace Project Manager is a multi-user application for organising workspaces,
 
 ### 2. Configure environment variables
 
-Copy `.env.example` to `.env.local` and configure your local values.
+Copy `.env.example` to `.env.local` and set the required values:
 
-Required variables:
+| Variable | Description |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `BETTER_AUTH_SECRET` | Authentication secret (at least 32 characters) |
+| `BETTER_AUTH_URL` | Application base URL |
 
-- `DATABASE_URL`
-- `BETTER_AUTH_SECRET` (at least 32 characters)
-- `BETTER_AUTH_URL`
+Keep `.env.local` private and never commit credentials.
 
-Never commit `.env.local` or expose its credentials.
+### 3. Create the database
 
-### 3. Apply database migrations
+Create a PostgreSQL database and configure its connection string in `DATABASE_URL`.
 
-Create the PostgreSQL database configured in `DATABASE_URL`, then run:
+### 4. Run migrations
 
     npm run db:migrate
 
-### 4. Start the application
+### 5. Start the application
 
     npm run dev
 
-Open http://localhost:3000.
+Open `http://localhost:3000` in your browser.
 
-### 5. Create an account
+Sign in with an existing account to access the dashboard.
 
-Account registration is handled through the Better Auth email sign-up API. The current application interface provides sign-in.
+## Using the Application
 
-## Available commands
+1. Sign in with your email and password.
+2. Create a workspace.
+3. Add projects to the workspace.
+4. Create tasks and assign priorities.
+5. Move tasks across the Kanban board as work progresses.
+
+The board uses five task statuses:
+
+- Backlog
+- To do
+- In progress
+- In review
+- Done
+
+## API
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET`, `POST` | `/api/workspaces` | List and create workspaces |
+| `GET`, `POST` | `/api/workspaces/:workspaceId/projects` | List and create projects |
+| `GET`, `POST` | `/api/workspaces/:workspaceId/projects/:projectId/tasks` | List and create tasks |
+| `PATCH` | `/api/workspaces/:workspaceId/projects/:projectId/tasks/:taskId` | Update a task |
+| `ALL` | `/api/auth/*` | Better Auth endpoints |
+
+Workspace, project, and task routes require authentication and enforce workspace access checks.
+
+## Available Commands
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start development server |
-| `npm run build` | Create production build |
-| `npm run start` | Start production server |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Start the production server |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Run TypeScript checks |
-| `npm run db:generate` | Generate migrations |
-| `npm run db:migrate` | Apply migrations |
+| `npm test` | Run tests |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run db:generate` | Generate database migrations |
+| `npm run db:migrate` | Apply database migrations |
 | `npm run db:studio` | Open Drizzle Studio |
-
-## Project structure
-
-    src/
-      app/
-        api/
-        globals.css
-        layout.tsx
-        page.tsx
-      db/
-        schema/
-      lib/
-        dal/
-        db/
-        validation/
-        auth.ts
-        errors.ts
-
-    drizzle/
-
-## Task workflow
-
-Tasks move through five stages:
-
-1. Backlog
-2. To do
-3. In progress
-4. In review
-5. Done
-
-The current interface supports task titles and priorities. The task API also supports descriptions, assignees and due dates.
-
-## Security
-
-- Better Auth handles authentication.
-- Workspace access is checked on the server.
-- Project and task operations verify workspace access.
-- Task assignees are checked against workspace membership.
-- Environment credentials are kept outside version control.
-
-## Scope
-
-The current application focuses on workspace, project and task management. Advanced collaboration and administrative features are outside the current scope.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
