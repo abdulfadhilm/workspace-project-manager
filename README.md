@@ -122,4 +122,4 @@ Workspace, project, and task routes require authentication and enforce workspace
 
 ## License
 
-MIT. See [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
