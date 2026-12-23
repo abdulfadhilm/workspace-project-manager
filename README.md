@@ -1,18 +1,17 @@
 # Workspace Project Manager
 
-Workspace Project Manager is a web application for organising work across workspaces, projects, and tasks. It includes user authentication, role-based workspace access, and a Kanban board for tracking task progress.
+Workspace Project Manager is a web application for managing workspaces, projects, and tasks. It includes authentication, role-based access, and a Kanban board.
 
 ## Features
 
 - Email and password authentication
-- Workspace creation and membership
-- Workspace membership with owner, admin, member, and viewer roles
-- Project creation and organisation
-- Task management with status and priority
+- Workspaces with owner, admin, member, and viewer roles
+- Project and task management
+- Task status and priority tracking
 - Five-stage Kanban board
-- Task assignment and due-date support through the API
+- Task assignments and due dates through the API
 - Dashboard with task progress and overdue counts
-- Server-side access checks
+- Server-side access control
 
 ## Tech Stack
 
@@ -35,11 +34,13 @@ Workspace Project Manager is a web application for organising work across worksp
 
 ### 1. Install dependencies
 
-    npm install
+```bash
+npm install
+```
 
-### 2. Configure environment variables
+### 2. Configure the environment
 
-Copy `.env.example` to `.env.local` and set the required values:
+Copy `.env.example` to `.env.local` and configure:
 
 | Variable | Description |
 | --- | --- |
@@ -51,41 +52,41 @@ Keep `.env.local` private and never commit credentials.
 
 ### 3. Create the database
 
-Create a PostgreSQL database and configure its connection string in `DATABASE_URL`.
+Create a PostgreSQL database and set its connection string in `DATABASE_URL`.
 
 ### 4. Run migrations
 
-    npm run db:migrate
+```bash
+npm run db:migrate
+```
 
 ### 5. Start the application
 
-    npm run dev
+```bash
+npm run dev
+```
 
 Open `http://localhost:3000` in your browser.
 
 ### Create an account
 
-The application currently provides a sign-in page but does not include a registration form. Create an account by sending a `POST` request to `/api/auth/sign-up/email` with the following JSON body:
+The application does not currently include a registration form. Create an account using the Better Auth email sign-up endpoint:
 
-    {
-      "name": "Your Name",
-      "email": "you@example.com",
-      "password": "your-password"
-    }
+```bash
+curl -X POST http://localhost:3000/api/auth/sign-up/email -H "Content-Type: application/json" -d '{"name":"Your Name","email":"you@example.com","password":"your-password"}'
+```
 
-Use `http://localhost:3000/api/auth/sign-up/email` when running locally. After creating an account, sign in through the application.
-
-Sign in with an existing account to access the dashboard.
+Sign in with the account you created.
 
 ## Using the Application
 
-1. Sign in with your email and password.
+1. Sign in.
 2. Create a workspace.
-3. Add projects to the workspace.
-4. Create tasks and assign priorities.
-5. Move tasks across the Kanban board as work progresses.
+3. Add projects.
+4. Create tasks and set their priorities.
+5. Move tasks across the Kanban board.
 
-The board uses five task statuses:
+Task statuses:
 
 - Backlog
 - To do
@@ -101,11 +102,11 @@ The board uses five task statuses:
 | `GET`, `POST` | `/api/workspaces/:workspaceId/projects` | List and create projects |
 | `GET`, `POST` | `/api/workspaces/:workspaceId/projects/:projectId/tasks` | List and create tasks |
 | `PATCH` | `/api/workspaces/:workspaceId/projects/:projectId/tasks/:taskId` | Update a task |
-| `ALL` | `/api/auth/*` | Better Auth endpoints |
+| `GET`, `POST`, `PATCH`, `PUT`, `DELETE` | `/api/auth/*` | Authentication endpoints |
 
-Workspace, project, and task routes require authentication and enforce workspace access checks.
+Workspace, project, and task routes require authentication and enforce workspace access.
 
-## Available Commands
+## Commands
 
 | Command | Description |
 | --- | --- |
@@ -113,13 +114,12 @@ Workspace, project, and task routes require authentication and enforce workspace
 | `npm run build` | Create a production build |
 | `npm run start` | Start the production server |
 | `npm run lint` | Run ESLint |
-| `npm run typecheck` | Run TypeScript checks |
+| `npm run typecheck` | Check TypeScript |
 | `npm test` | Run tests |
-| `npm run test:watch` | Run tests in watch mode |
-| `npm run db:generate` | Generate database migrations |
-| `npm run db:migrate` | Apply database migrations |
+| `npm run db:generate` | Generate migrations |
+| `npm run db:migrate` | Apply migrations |
 | `npm run db:studio` | Open Drizzle Studio |
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+MIT. See [LICENSE](LICENSE) for details.
