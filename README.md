@@ -63,6 +63,18 @@ Create a PostgreSQL database and configure its connection string in `DATABASE_UR
 
 Open `http://localhost:3000` in your browser.
 
+### Create an account
+
+The application currently provides a sign-in page but does not include a registration form. Create an account by sending a `POST` request to `/api/auth/sign-up/email` with the following JSON body:
+
+    {
+      "name": "Your Name",
+      "email": "you@example.com",
+      "password": "your-password"
+    }
+
+Use `http://localhost:3000/api/auth/sign-up/email` when running locally. After creating an account, sign in through the application.
+
 Sign in with an existing account to access the dashboard.
 
 ## Using the Application
