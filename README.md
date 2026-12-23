@@ -15,14 +15,38 @@ Workspace Project Manager is a web application for managing workspaces, projects
 
 ## Tech Stack
 
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- Better Auth
-- PostgreSQL
-- Drizzle ORM
-- Zod
+- Next.js - Application framework
+- React - User interface
+- TypeScript - Application logic and type safety
+- Tailwind CSS - Styling
+- Better Auth - Authentication
+- PostgreSQL - Database
+- Drizzle ORM - Database queries and migrations
+- Zod - Data validation
+
+## Project Structure
+
+```text
+Workspace Project Manager/
+├── drizzle/              # Database migrations
+├── src/
+│   ├── app/              # Application pages and API routes
+│   ├── db/               # Database schema
+│   └── lib/
+│       ├── dal/          # Data access and authorization
+│       ├── db/           # Database connection
+│       └── validation/   # Environment validation
+├── tests/
+│   ├── api/              # API tests
+│   ├── integration/      # Data access tests
+│   └── unit/             # Unit and frontend tests
+├── .env.example          # Environment variable template
+├── drizzle.config.ts     # Database migration configuration
+├── next.config.ts        # Next.js configuration
+├── package.json          # Dependencies and scripts
+├── tsconfig.json         # TypeScript configuration
+└── vitest.config.mts     # Test configuration
+```
 
 ## Requirements
 
